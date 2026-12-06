@@ -1,0 +1,337 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio">
+  <diagram name="Физическая модель">
+    <mxGraphModel grid="0" page="0" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="legend" value="PK - первичный ключ, FK - внешний ключ, UQ - уникальность, NN - NOT NULL, ? - допускается NULL" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontColor=#263544;">
+          <mxGeometry as="geometry" x="20" y="12" width="840" height="28" />
+        </mxCell>
+        <mxCell id="client" value="client" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="20" y="72" width="278" height="122" />
+        </mxCell>
+        <mxCell id="client.client_id" vertex="1" parent="client" value="PK      client_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="client.full_name" vertex="1" parent="client" value="        full_name          text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="client.phone" vertex="1" parent="client" value="        phone              text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="client.license_number" vertex="1" parent="client" value="UQ      license_number     text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="client.account_status" vertex="1" parent="client" value="        account_status     text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car" value="car" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="20" y="256" width="278" height="179" />
+        </mxCell>
+        <mxCell id="car.car_id" vertex="1" parent="car" value="PK      car_id             integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.tariff_id" vertex="1" parent="car" value="FK      tariff_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.plate" vertex="1" parent="car" value="UQ      plate              text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.model" vertex="1" parent="car" value="        model              text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.status" vertex="1" parent="car" value="        status             text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.lat" vertex="1" parent="car" value="        lat                float8        NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="122" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.lon" vertex="1" parent="car" value="        lon                float8        NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="141" width="278" height="19" />
+        </mxCell>
+        <mxCell id="car.fuel_level" vertex="1" parent="car" value="        fuel_level         float8        NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="160" width="278" height="19" />
+        </mxCell>
+        <mxCell id="tariff" value="tariff" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="20" y="500" width="278" height="122" />
+        </mxCell>
+        <mxCell id="tariff.tariff_id" vertex="1" parent="tariff" value="PK      tariff_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="tariff.name" vertex="1" parent="tariff" value="        name               text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="tariff.drive_price" vertex="1" parent="tariff" value="        drive_price        numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="tariff.wait_price" vertex="1" parent="tariff" value="        wait_price         numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="tariff.free_wait_min" vertex="1" parent="tariff" value="        free_wait_min      integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking" value="booking" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="357" y="156" width="278" height="141" />
+        </mxCell>
+        <mxCell id="booking.booking_id" vertex="1" parent="booking" value="PK      booking_id         integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking.client_id" vertex="1" parent="booking" value="FK      client_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking.car_id" vertex="1" parent="booking" value="FK      car_id             integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking.created_at" vertex="1" parent="booking" value="        created_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking.expires_at" vertex="1" parent="booking" value="        expires_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="booking.status" vertex="1" parent="booking" value="        status             text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="122" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone" value="zone" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="357" y="456" width="278" height="65" />
+        </mxCell>
+        <mxCell id="zone.zone_id" vertex="1" parent="zone" value="PK      zone_id            integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone.name" vertex="1" parent="zone" value="        name               text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone_point" value="zone_point" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="357" y="574" width="278" height="103" />
+        </mxCell>
+        <mxCell id="zone_point.zone_id" vertex="1" parent="zone_point" value="PK FK   zone_id            integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone_point.seq_no" vertex="1" parent="zone_point" value="PK      seq_no             integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone_point.lat" vertex="1" parent="zone_point" value="        lat                float8        NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="zone_point.lon" vertex="1" parent="zone_point" value="        lon                float8        NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental" value="rental" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="694" y="300" width="278" height="198" />
+        </mxCell>
+        <mxCell id="rental.rental_id" vertex="1" parent="rental" value="PK      rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.booking_id" vertex="1" parent="rental" value="FK UQ   booking_id         integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.zone_id" vertex="1" parent="rental" value="FK      zone_id            integer       ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.started_at" vertex="1" parent="rental" value="        started_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.finished_at" vertex="1" parent="rental" value="        finished_at        timestamp     ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.finish_lat" vertex="1" parent="rental" value="        finish_lat         float8        ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="122" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.finish_lon" vertex="1" parent="rental" value="        finish_lon         float8        ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="141" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.fuel_end" vertex="1" parent="rental" value="        fuel_end           float8        ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="160" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental.cost" vertex="1" parent="rental" value="        cost               numeric(12,2) ?" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="179" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental_segment" value="rental_segment" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1031" y="72" width="278" height="122" />
+        </mxCell>
+        <mxCell id="rental_segment.segment_id" vertex="1" parent="rental_segment" value="PK      segment_id         integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental_segment.rental_id" vertex="1" parent="rental_segment" value="FK      rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental_segment.mode" vertex="1" parent="rental_segment" value="        mode               text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental_segment.started_at" vertex="1" parent="rental_segment" value="        started_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="rental_segment.finished_at" vertex="1" parent="rental_segment" value="        finished_at        timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="inspection" value="inspection" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1031" y="234" width="278" height="103" />
+        </mxCell>
+        <mxCell id="inspection.inspection_id" vertex="1" parent="inspection" value="PK      inspection_id      integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="inspection.rental_id" vertex="1" parent="inspection" value="FK      rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="inspection.stage" vertex="1" parent="inspection" value="        stage              text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="inspection.created_at" vertex="1" parent="inspection" value="        created_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge" value="surcharge" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1031" y="373" width="278" height="84" />
+        </mxCell>
+        <mxCell id="surcharge.rental_id" vertex="1" parent="surcharge" value="PK FK   rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge.surcharge_type_id" vertex="1" parent="surcharge" value="PK FK   surcharge_type_id  integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge.amount" vertex="1" parent="surcharge" value="        amount             numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="payment" value="payment" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1031" y="505" width="278" height="122" />
+        </mxCell>
+        <mxCell id="payment.payment_id" vertex="1" parent="payment" value="PK      payment_id         integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="payment.rental_id" vertex="1" parent="payment" value="FK      rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="payment.amount" vertex="1" parent="payment" value="        amount             numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="payment.paid_at" vertex="1" parent="payment" value="        paid_at            timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="payment.status" vertex="1" parent="payment" value="        status             text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim" value="claim" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1031" y="666" width="278" height="141" />
+        </mxCell>
+        <mxCell id="claim.claim_id" vertex="1" parent="claim" value="PK      claim_id           integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim.rental_id" vertex="1" parent="claim" value="FK      rental_id          integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim.description" vertex="1" parent="claim" value="        description        text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim.amount" vertex="1" parent="claim" value="        amount             numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim.status" vertex="1" parent="claim" value="        status             text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="103" width="278" height="19" />
+        </mxCell>
+        <mxCell id="claim.created_at" vertex="1" parent="claim" value="        created_at         timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="122" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo_view" value="photo_view" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1368" y="77" width="278" height="84" />
+        </mxCell>
+        <mxCell id="photo_view.view_id" vertex="1" parent="photo_view" value="PK      view_id            integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo_view.name" vertex="1" parent="photo_view" value="UQ      name               text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo_view.required" vertex="1" parent="photo_view" value="        required           boolean       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo" value="photo" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1368" y="235" width="278" height="103" />
+        </mxCell>
+        <mxCell id="photo.inspection_id" vertex="1" parent="photo" value="PK FK   inspection_id      integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo.view_id" vertex="1" parent="photo" value="PK FK   view_id            integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo.file_name" vertex="1" parent="photo" value="        file_name          text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="photo.taken_at" vertex="1" parent="photo" value="        taken_at           timestamp     NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="84" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge_type" value="surcharge_type" vertex="1" parent="1" style="swimlane;html=0;startSize=27;horizontal=1;collapsible=0;fontFamily=Arial;fontSize=16;fontStyle=1;fillColor=#dce8f4;swimlaneFillColor=#ffffff;strokeColor=#33465b;">
+          <mxGeometry as="geometry" x="1368" y="373" width="278" height="84" />
+        </mxCell>
+        <mxCell id="surcharge_type.surcharge_type_id" vertex="1" parent="surcharge_type" value="PK      surcharge_type_id  integer       NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="27" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge_type.name" vertex="1" parent="surcharge_type" value="UQ      name               text          NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="46" width="278" height="19" />
+        </mxCell>
+        <mxCell id="surcharge_type.amount" vertex="1" parent="surcharge_type" value="        amount             numeric(12,2) NN" style="text;html=0;whiteSpace=none;overflow=visible;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Courier New;fontSize=12;">
+          <mxGeometry as="geometry" x="0" y="65" width="278" height="19" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="tariff" target="car" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="zone" target="zone_point" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="client" target="booking" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.45;entryX=0;entryY=0.34;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="car" target="booking" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.35;entryX=0;entryY=0.72;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="booking" target="rental" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.76;entryX=0;entryY=0.24;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="zone" target="rental" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.78;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="rental" target="rental_segment" style="edgeStyle=segmentEdgeStyle;exitX=1;exitY=0.14;entryX=0;entryY=0.5;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="994" y="327.72" />
+              <mxPoint x="994" y="133.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="rental" target="inspection" style="edgeStyle=segmentEdgeStyle;exitX=1;exitY=0.29;entryX=0;entryY=0.56;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1012" y="357.42" />
+              <mxPoint x="1012" y="291.68" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="inspection" target="photo" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.57;entryX=0;entryY=0.5;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="photo_view" target="photo" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="rental" target="surcharge" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.49;entryX=0;entryY=0.51;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="surcharge_type" target="surcharge" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="rental" target="payment" style="edgeStyle=segmentEdgeStyle;exitX=1;exitY=0.72;entryX=0;entryY=0.48;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1012" y="442.56" />
+              <mxPoint x="1012" y="563.56" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="rental" target="claim" style="edgeStyle=segmentEdgeStyle;exitX=1;exitY=0.88;entryX=0;entryY=0.42;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;startSize=12;endSize=12;strokeColor=#33465b;strokeWidth=1.2;rounded=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="994" y="474.24" />
+              <mxPoint x="994" y="725.22" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
