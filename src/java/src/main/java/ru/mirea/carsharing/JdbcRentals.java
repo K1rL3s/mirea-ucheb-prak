@@ -45,13 +45,18 @@ final class JdbcRentals {
                 JOIN car c USING (car_id)
                 JOIN tariff t USING (tariff_id)
                 WHERE r.rental_id = ?
-                FOR UPDATE OF r, c
+                FOR UPDATE OF r, b, c
                 """, id); var row = statement.executeQuery()) {
             if (!row.next()) {
                 throw missingRental(id);
             }
             if (row.getBigDecimal("cost") != null) {
                 throw new IllegalArgumentException("Аренда %d: стоимость уже рассчитана".formatted(id));
+            }
+            int bookingId = row.getInt("booking_id");
+            var bookingStatus = row.getString("booking_status");
+            if (!bookingStatus.equals("исполнено")) {
+                throw new IllegalArgumentException("Аренда %d: бронирование %d не исполнено".formatted(id, bookingId));
             }
             var finishedAt = time(row, "finished_at");
             if (finishedAt == null) {
@@ -63,8 +68,7 @@ final class JdbcRentals {
                     row.getBigDecimal("wait_price"), row.getInt("free_wait_min"));
             var car = new Car(row.getInt("car_id"), row.getString("plate"), row.getString("model"), tariff,
                     row.getString("car_status"), row.getDouble("lat"), row.getDouble("lon"), row.getDouble("fuel_level"));
-            var booking = new Booking(row.getInt("booking_id"), client, car, time(row, "created_at"),
-                    time(row, "expires_at"), row.getString("booking_status"));
+            var booking = new Booking(bookingId, client, car, time(row, "created_at"), time(row, "expires_at"), bookingStatus);
             return new Rental(id, booking, time(row, "started_at"), finishedAt, row.getDouble("finish_lat"),
                     row.getDouble("finish_lon"), row.getDouble("fuel_end"), null, null, segments(id), inspections(id));
         }

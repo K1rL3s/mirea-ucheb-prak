@@ -20,4 +20,12 @@ public record Car(
         }
         return new Car(id, plate, model, tariff, nextStatus, lat, lon, fuelLevel);
     }
+
+    public Car finishRental(boolean needsService) {
+        if (!status.equals("в аренде")) {
+            throw new IllegalArgumentException(
+                    "Автомобиль %s: завершение аренды из статуса «%s» недопустимо".formatted(plate, status));
+        }
+        return withStatus(needsService ? "на обслуживании" : "свободен");
+    }
 }

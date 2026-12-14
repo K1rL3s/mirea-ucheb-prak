@@ -27,7 +27,7 @@ final class RentalCompletion {
         var cost = rental.calculateTripCost(types, rules, zone);
         var missing = rental.checkInspection(views);
         boolean needsService = missing == null || !missing.isEmpty() || rental.hasLowFuel();
-        var updatedCar = rental.booking().car().withStatus(needsService ? "на обслуживании" : "свободен");
+        var updatedCar = rental.booking().car().finishRental(needsService);
         return new Result(rental, zone, cost, missing, updatedCar);
     }
 
@@ -40,6 +40,7 @@ final class RentalCompletion {
                 throw new IllegalArgumentException("Аренда %d: отсутствуют сегменты".formatted(id));
             }
             var result = calculate(rental, rentals.zones(), rentals.surchargeTypes(), rentals.photoViews());
+            checkApplicableSurcharges(result);
             rentals.save(result);
             connection.commit();
             return result;
@@ -54,4 +55,13 @@ final class RentalCompletion {
     }
 
     record Result(Rental rental, Zone zone, TripCost cost, List<String> missingViews, Car updatedCar) {}
+
+    private void checkApplicableSurcharges(Result result) {
+        for (var name : rules.keySet().stream().sorted().toList()) {
+            if (rules.get(name).applies(result.rental(), result.zone())
+                    && result.cost().surcharges().stream().noneMatch(surcharge -> surcharge.type().name().equals(name))) {
+                throw new IllegalArgumentException("Аренда %d: не задана доплата «%s»".formatted(result.rental().id(), name));
+            }
+        }
+    }
 }

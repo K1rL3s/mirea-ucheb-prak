@@ -4,7 +4,7 @@
 
 ## Среда
 
-Проверено на JDK 25.0.1, Maven 3.9.9, PostgreSQL и `psql` 18.7. Драйвер pgJDBC 42.7.15 и Jackson 2.23.0 загружаются Maven и включаются в `carsharing.jar`. Jackson нужен для запуска примера КТ3 из JSON. Для автоматической проверки нужен Python 3.11 или новее без сторонних пакетов
+Проверено на JDK 25.0.1, Maven 3.9.9, сервере PostgreSQL 18.7 и клиенте `psql` 18.6. Maven загружает драйвер pgJDBC 42.7.15 и Jackson 2.23.0 и включает их в `carsharing.jar`. Jackson нужен для запуска примера КТ3 из JSON. Для автоматической проверки нужен Python 3.11 или новее без сторонних пакетов
 
 Команды ниже выполняются из корня репозитория или распакованного архива КТ4. Для запуска сервера в примере нужен Docker с образом PostgreSQL 18.7. Можно использовать доступный сервер PostgreSQL 18 и пустую базу. Для проверки приложением владельцу базы нужны права на чтение и запись, для тестов - ещё и право создания схем
 
@@ -17,7 +17,7 @@ export PGHOST=127.0.0.1 PGPORT=55432 PGDATABASE=carsharing PGUSER=postgres
 export POSTGRES_PASSWORD="$(openssl rand -hex 18)"
 export PGPASSWORD="$POSTGRES_PASSWORD"
 docker run --rm -d --name kt4-carsharing -p "127.0.0.1:$PGPORT:5432" \
-  -e POSTGRES_DB="$PGDATABASE" -e POSTGRES_PASSWORD postgres:18.7
+  -e POSTGRES_DB="$PGDATABASE" -e POSTGRES_PASSWORD postgres:18
 ```
 
 После сообщения `accepting connections` от `pg_isready` создайте таблицы и загрузите демонстрационные данные
@@ -75,3 +75,13 @@ python3 src/main.py src/java/data.json > src/java/target/python.txt
 java -jar src/java/target/carsharing.jar src/java/data.json > src/java/target/java.txt
 diff -u src/java/target/python.txt src/java/target/java.txt
 ```
+
+## Экспорт физической модели в PNG
+
+Редактируемая схема [er_physical.drawio](../../models/er_physical.drawio) и [готовое изображение](../../models/er_physical.png) лежат в `models/`. Чтобы заново получить PNG на macOS, выполните из корня распакованного архива команду для настольной версии draw.io
+
+```sh
+/Applications/draw.io.app/Contents/MacOS/draw.io -x -f png -s 3 -b 10 -o models/er_physical.png models/er_physical.drawio
+```
+
+Команда перезапишет PNG в тройном масштабе с полем 10 пикселей. Подключение к PostgreSQL для экспорта не требуется

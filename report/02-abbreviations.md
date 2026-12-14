@@ -2,6 +2,7 @@
 
 | Сокращение | Расшифровка                                                                        |
 |------------|------------------------------------------------------------------------------------|
+| БД         | база данных                                                                        |
 | ДТП        | дорожно-транспортное происшествие                                                  |
 | ООП        | объектно-ориентированное программирование                                          |
 | ПДД        | Правила дорожного движения                                                         |
@@ -17,10 +18,13 @@
 | ER         | Entity-Relationship, модель «сущность-связь»                                       |
 | FK         | Foreign Key, внешний ключ                                                          |
 | IDE        | Integrated Development Environment, интегрированная среда разработки               |
+| JAR        | Java Archive, архив программы на Java                                              |
+| JDBC       | Java Database Connectivity, интерфейс подключения Java к базе данных               |
 | JDK        | Java Development Kit, комплект средств разработки на Java                          |
 | JSON       | JavaScript Object Notation, текстовый формат обмена данными                        |
 | LTS        | Long-Term Support, долгосрочная поддержка                                          |
 | MQTT       | протокол обмена сообщениями по модели публикации и подписки                        |
+| NN         | Not Null, обязательное поле                                                        |
 | NoSQL      | Not only SQL, нереляционные системы хранения данных                                |
 | ORM        | Object-Relational Mapping, объектно-реляционное отображение                        |
 | P2P        | Peer to Peer, модель «равный равному»                                              |
@@ -29,5 +33,6 @@
 | REST       | Representational State Transfer, архитектурный стиль взаимодействия сетевых систем |
 | SQL        | Structured Query Language, язык структурированных запросов                         |
 | UML        | Unified Modeling Language, унифицированный язык моделирования                      |
+| UQ         | Unique, ограничение уникальности                                                   |
 | VCS        | Version Control System, система контроля версий                                    |
 | XML        | eXtensible Markup Language, расширяемый язык разметки                              |

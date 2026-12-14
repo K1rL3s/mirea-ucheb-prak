@@ -205,14 +205,19 @@ def main():
          lambda d: f'{d.rejected_finish(1, "Автомобиль А123ВС777: завершение аренды из статуса «забронирован» недопустимо")} | '
                    f'БД {d.state(1, "-|-|забронирован|-")}'),
         ('T19', '', verify_restart),
-        ('T20', "ALTER TABLE car ADD CONSTRAINT test_reject_service CHECK (status <> 'на обслуживании')",
-         lambda d: f'{d.rejected_finish(2, "Ошибка базы данных (SQLSTATE 23514)")} | БД {d.state(2, pending)}'),
+        ('T20', """UPDATE rental SET fuel_end = 6 WHERE rental_id = 1;
+                   ALTER TABLE car ADD CONSTRAINT test_reject_service CHECK (status <> 'на обслуживании')""",
+         lambda d: f'{d.rejected_finish(1, "Ошибка базы данных (SQLSTATE 23514)")} | БД {d.state(1, pending)}'),
         ('T21', '', verify_competition),
         ('T22', '', verify_sql_rules),
         ('T23', 'UPDATE rental SET finished_at = NULL, finish_lat = NULL, finish_lon = NULL, fuel_end = NULL WHERE rental_id = 1',
          lambda d: f'{d.rejected_finish(1, "Аренда 1: не зафиксировано окончание поездки")} | БД {d.state(1, pending)}'),
         ('T24', '', lambda d: f'{d.rejected_finish(999, "Аренда 999 не найдена")} | БД {d.state(1, pending)}'),
         ('T25', '', verify_json_guards),
+        ('T26', 'DELETE FROM surcharge_type WHERE surcharge_type_id = 1',
+         lambda d: f'{d.rejected_finish(2, "Аренда 2: не задана доплата «Завершение вне зоны»")} | БД {d.state(2, pending)}'),
+        ('T27', "UPDATE booking SET status = 'отменено' WHERE booking_id = 1",
+         lambda d: f'{d.rejected_finish(1, "Аренда 1: бронирование 1 не исполнено")} | БД {d.state(1, pending)}'),
     ]
     failures = 0
     for id, setup, verify in cases:
